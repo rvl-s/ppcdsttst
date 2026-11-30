@@ -64,10 +64,10 @@ async function fetchDashboardData() {
 function loadFallbackDemoData() {
   appData = {
     employees: [
-      { ID: "EMP01", Name: "Lora Piterson", Role: "UX/UI Designer", Salary: 1200, Status: "Paid", Gender: "Female", PhotoURL: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80", Device: "MacBook Air M1", Email: "lora.p@crextio.io", Phone: "+62 812 3456 7890", City: "Jakarta" },
-      { ID: "EMP02", Name: "Yulia Polishchuk", Role: "Head of Design", Salary: 2500, Status: "Paid", Gender: "Female", PhotoURL: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=80", Device: "MacBook Pro 14", Email: "yulia@crextio.io", Phone: "+62 813 9876 5432", City: "Bandung" },
-      { ID: "EMP03", Name: "Bogdan Nikitin", Role: "Front End Dev", Salary: 3000, Status: "Absent", Gender: "Male", PhotoURL: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80", Device: "ThinkPad X1", Email: "bogdan@crextio.io", Phone: "+62 811 2233 4455", City: "Surabaya" },
-      { ID: "EMP04", Name: "Daria Yurchenko", Role: "Product Manager", Salary: 2200, Status: "Pending", Gender: "Female", PhotoURL: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&q=80", Device: "MacBook Air M2", Email: "daria@crextio.io", Phone: "+62 819 8877 6655", City: "Bali" }
+      { ID: "EMP01", Name: "Lora Piterson", Role: "UX/UI Designer", Salary: 1200, Status: "Paid", Gender: "Female", PhotoURL: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80", Device: "MacBook Air M1", Email: "lora.p@dotsixtwoo.io", Phone: "+62 812 3456 7890", City: "Jakarta" },
+      { ID: "EMP02", Name: "Yulia Polishchuk", Role: "Head of Design", Salary: 2500, Status: "Paid", Gender: "Female", PhotoURL: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=80", Device: "MacBook Pro 14", Email: "yulia@dotsixtwoo.io", Phone: "+62 813 9876 5432", City: "Bandung" },
+      { ID: "EMP03", Name: "Bogdan Nikitin", Role: "Front End Dev", Salary: 3000, Status: "Absent", Gender: "Male", PhotoURL: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80", Device: "ThinkPad X1", Email: "bogdan@dotsixtwoo.io", Phone: "+62 811 2233 4455", City: "Surabaya" },
+      { ID: "EMP04", Name: "Daria Yurchenko", Role: "Product Manager", Salary: 2200, Status: "Pending", Gender: "Female", PhotoURL: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&q=80", Device: "MacBook Air M2", Email: "daria@dotsixtwoo.io", Phone: "+62 819 8877 6655", City: "Bali" }
     ],
     tasks: [
       { ID: "TSK01", Title: "Interview UI Candidate", DateTime: "Sep 13, 08:30", Completed: true },
@@ -209,7 +209,7 @@ function selectEmployeeProfile(emp) {
   document.getElementById("detail-avatar").src = emp.PhotoURL;
   document.getElementById("detail-name").textContent = emp.Name;
   document.getElementById("detail-role").textContent = emp.Role;
-  document.getElementById("detail-email").textContent = emp.Email || "user@crextio.io";
+  document.getElementById("detail-email").textContent = emp.Email || "user@dotsixtwoo.io";
   document.getElementById("detail-phone").textContent = emp.Phone || "+62 812 0000";
   document.getElementById("detail-city").textContent = emp.City || "Jakarta";
   document.getElementById("detail-hrs-pay").textContent = `264.00 hrs / $${Number(emp.Salary).toLocaleString()}`;
