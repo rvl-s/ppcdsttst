@@ -20,6 +20,7 @@ let compChartInstance = null;
 document.addEventListener("DOMContentLoaded", () => {
   lucide.createIcons();
   initCharts();
+  loadFallbackDemoData(); // Langsung isi tampilan agar tidak kosong saat memuat
   fetchDashboardData();
 });
 
@@ -31,8 +32,7 @@ async function fetchDashboardData() {
   const syncStatus = document.getElementById("sync-status");
 
   if (GAS_WEB_APP_URL.includes("PASTE_URL")) {
-    loadFallbackDemoData();
-    showToast("Mode Demo aktif (Masukkan URL Apps Script di app.js)");
+    syncStatus.textContent = "Demo Mode";
     return;
   }
 
@@ -44,22 +44,23 @@ async function fetchDashboardData() {
     const result = await response.json();
 
     if (result.status === "success") {
-      appData = result;
+      if (result.employees && result.employees.length > 0) appData.employees = result.employees;
+      if (result.tasks && result.tasks.length > 0) appData.tasks = result.tasks;
+      if (result.schedule && result.schedule.length > 0) appData.schedule = result.schedule;
+
       renderAllViews();
-      syncStatus.textContent = "Connected";
-      showToast("Data berhasil dimuat dari Google Sheets");
+      syncStatus.textContent = "Live Sheets";
+      showToast("Data tersinkronisasi dengan Google Sheets");
     }
   } catch (error) {
     console.error("Fetch error:", error);
-    loadFallbackDemoData();
-    syncStatus.textContent = "Offline Demo";
-    showToast("Gagal terhubung ke Apps Script, memuat data lokal");
+    syncStatus.textContent = "Offline Mode";
   } finally {
     syncIcon.classList.remove("animate-spin");
   }
 }
 
-// Data cadangan jika URL Apps Script belum dipasang
+// Data awal instan
 function loadFallbackDemoData() {
   appData = {
     employees: [
@@ -199,14 +200,12 @@ function renderSalaryEmployeeList() {
 }
 
 function selectEmployeeProfile(emp) {
-  // Update Kartu Profil Utama di Dashboard
   document.getElementById("featured-photo").src = emp.PhotoURL;
   document.getElementById("featured-name").textContent = emp.Name;
   document.getElementById("featured-role").textContent = emp.Role;
   document.getElementById("featured-salary").textContent = `$${Number(emp.Salary).toLocaleString()}`;
   document.getElementById("featured-device").textContent = emp.Device || "MacBook Air";
 
-  // Update Kartu Detail di Tab Salary
   document.getElementById("detail-avatar").src = emp.PhotoURL;
   document.getElementById("detail-name").textContent = emp.Name;
   document.getElementById("detail-role").textContent = emp.Role;
@@ -262,7 +261,6 @@ async function submitEmployee(e) {
       fetchDashboardData();
     }
   } else {
-    // Simulasi mode lokal jika URL belum diisi
     appData.employees.unshift({
       ID: "EMP" + Date.now(),
       Name: payload.name,
@@ -311,7 +309,6 @@ async function uploadDocToDrive(e) {
   }
 }
 
-// Helper POST dengan text/plain agar bebas CORS preflight di GitHub Pages
 async function postToGAS(data) {
   const response = await fetch(GAS_WEB_APP_URL, {
     method: "POST",
@@ -339,7 +336,7 @@ function switchTab(tabName) {
   document.getElementById(`view-${tabName}`).classList.remove("hidden");
 
   document.querySelectorAll(".nav-pill").forEach(btn => {
-    btn.classList.remove("active", "text-white");
+    btn.classList.remove("active");
     btn.classList.add("text-neutral-600");
     if (btn.dataset.tab === tabName) {
       btn.classList.add("active");
