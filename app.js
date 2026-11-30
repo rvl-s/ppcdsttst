@@ -2,7 +2,7 @@
  * KONFIGURASI BACKEND GOOGLE APPS SCRIPT
  * Ganti URL di bawah ini dengan Web App URL hasil deploy Code.gs Anda
  */
-const GAS_WEB_APP_URL = "https://script.google.com/macros/s/PASTE_URL_DEPLOY_ANDA_DISINI/exec";
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx2yloT46mUSokfhtDkE5U2tv9_flkSQiUQYsAXEz7l_CLt945LXHtzifYrEK7J2JQe/exec";
 
 // State Aplikasi
 let appData = {
